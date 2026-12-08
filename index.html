@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndeX Privacy Policy</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 16px/1.6 system-ui, sans-serif; max-width: 68ch; margin: 0 auto; padding: 32px 20px 64px; overflow-wrap: break-word; }
+h1, h2 { line-height: 1.25; }
+h2 { margin-top: 2em; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #8886; padding: 8px 10px; text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<h1>IndeX Privacy Policy</h1>
+<p><em>Effective: 2026-12-08</em></p>
+<p>IndeX is a browser extension that helps you organize and search your X (Twitter) bookmarks. It is <strong>local-first</strong>: the developer runs no servers, collects no analytics, and never receives your data.</p>
+<h2>What IndeX stores, and where</h2>
+<p>All of the following stays <strong>on your device</strong>, in the extension's IndeX database (IndeX's IndexedDB) and extension storage (<code>chrome.storage.local</code>):</p>
+<ul>
+<li>Your X bookmarks (post text, author names/handles, avatar and media URLs, engagement counts, timestamps), including any post a bookmarked post quotes, and the account (user ID, handle) they were synced from.</li>
+<li>Your organization data: tags, notes, favorites, archive state, saved searches.</li>
+<li>Your settings, including any <strong>GitHub token</strong> you enter. It is stored <strong>unencrypted</strong> in local browser storage. Anyone with access to your browser profile could read it.</li>
+<li>Local performance metrics (such as sync timings). These never leave your device.</li>
+</ul>
+<p>A bookmark you delete is kept on your device, out of sight, so syncing does not add it again and you can restore it; <strong>Clear Bookmarks</strong> or erasing all data removes those copies. You can delete everything from <strong>Settings → Advanced → Erase all IndeX data</strong>, or by removing the extension. Copies you have sent to a GitHub Gist or a webhook are not affected.</p>
+<h2>Your X session</h2>
+<p>IndeX reads no cookies until you accept the on-screen disclosure. After that, to read your bookmarks it uses your already-logged-in X session: it reads the <code>ct0</code>, <code>auth_token</code>, and <code>twid</code> cookies for x.com and sends requests to X's own web endpoints, the same way the X website does. About once a day it also loads an x.com page to read your account's name, handle and picture. These credentials are used only for requests to x.com and are never stored by IndeX outside the browser's cookie jar or sent anywhere else. The extension watches those cookies so it can notice a logout or account switch, and it passively observes X's own GraphQL requests to learn the current query IDs. It never opens hidden tabs. Automatic background sync is opt-in; when enabled it runs on the interval you pick (1, 4, or 12 hours) and immediately after you bookmark a post on x.com.</p>
+<h2>Data sent to third parties (only when you use the feature)</h2>
+<p>IndeX sends data off your device <strong>only</strong> in these cases, each of which you configure:</p>
+<div class="table"><table>
+<tr><th>Feature</th><th>Recipient</th><th>Data sent</th></tr>
+<tr><td>Cloud sync (optional)</td><td>GitHub (api.github.com, and gist.githubusercontent.com to download a large backup)</td><td>Your bookmarks as <strong>unencrypted</strong> JSON in a secret (unlisted) Gist, plus your token for authentication. Chrome host access to api.github.com is requested on the first push or pull.</td></tr>
+<tr><td>Custom webhook actions (optional)</td><td>The URL you enter</td><td>The selected bookmark's ID, text, URL, author, and tags. Chrome host access to the webhook origin is requested when you save the plugin; the action fails without it.</td></tr>
+<tr><td>Images and video</td><td>X's media servers, loaded directly by your browser</td><td>Standard HTTP request metadata (e.g. your IP address)</td></tr>
+</table></div>
+<p>Each recipient's own privacy policy governs how it handles that data. This version has no AI features and sends nothing to AI providers. If you never configure Gist sync or a webhook, no bookmark data leaves your device except requests to X itself.</p>
+<h2>Limited Use</h2>
+<p>IndeX's use of your information complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/">Chrome Web Store User Data Policy</a>, including the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use requirements</a>:</p>
+<ul>
+<li>Your data is used only to provide the features described here.</li>
+<li>It is transferred only in the cases listed above, at your direction.</li>
+<li>It is never sold, and never used for advertising or to judge creditworthiness.</li>
+<li>No person at IndeX reads it. It never reaches the developer.</li>
+</ul>
+<h2>Permissions</h2>
+<p>IndeX uses Chrome's optional host permissions so third-party network access is granted only for the services you configure. Chrome shows a prompt the first time you register a webhook or push/pull a Gist, and IndeX cannot call those origins until you approve them. Removing the extension, or revoking the permission in <code>chrome://extensions</code>, removes that access.</p>
+<h2>Children</h2>
+<p>IndeX is not directed at children under 13.</p>
+<h2>Changes</h2>
+<p>Material changes will be reflected in this file and its effective date.</p>
+<h2>Contact</h2>
+<p>Questions or requests about this policy: <a href="https://github.com/Jus7inLee/index-privacy/issues">open an issue</a>. Issues are public, so leave out personal information.</p>
+</body>
+</html>
